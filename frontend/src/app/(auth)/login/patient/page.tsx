@@ -6,6 +6,5 @@ export const metadata = {
 };
 
 export default function PatientLoginPage() {
-  return <AuthForm type="login" userRole="patient" />;
-
+  return  <AuthForm type='login' userRole='patient'/>
 }

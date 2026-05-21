@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 
-export default function DoctorOnboardingPage() {
-    return <DoctorOnboardingForm />;
 
+export default function DoctorOnboardingPage() {
+  return  <DoctorOnboardingForm/>
 }

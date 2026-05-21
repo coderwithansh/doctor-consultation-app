@@ -5,7 +5,7 @@ export const metadata = {
   description: 'Healthcare provider sign in to MediCare+ platform. Manage your practice and consultations.',
 };
 
-export default function DoctorLoginPage() {
-  return <AuthForm type="login" userRole="doctor" />;
 
+export default function DoctorLoginPage() {
+  return  <AuthForm type='login' userRole='doctor'/>
 }

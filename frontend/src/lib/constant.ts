@@ -1,8 +1,6 @@
-import { Mail, MapPin, Phone} from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { Clock,  FileText, Mail, MapPin, Phone, Video } from "lucide-react";
 
-
-// Healthcare categories with icons and colors
 export const healthcareCategories = [
   {
     id: 'primary-care',
@@ -87,8 +85,9 @@ export const specializations = [
   "Ophthalmologist",
 ];
 
-// Testimonials
-export const testimonials = [
+
+
+   export const testimonials = [
     {
       rating: 5,
       text: "Doctor was available right away, listened to my symptoms and prescribed the right medication. He made sure to explain the medicines and that was it. Very fast and easy.",
@@ -118,8 +117,9 @@ export const testimonials = [
       bgColor: "bg-chart-5/10"
     }
   ];
-  // FAQs
-   export const faqs = [
+
+
+    export const faqs = [
     {
       question: "How much does a doctor visit with MediCare+ cost?",
       answer: "With insurance, you pay your copay based on your plan. We accept most plans, including Medicare. Without insurance, online doctor visits are $129. You can become a MediCare+ member and pay $44/visit. Membership is $55 for three months and $180 for a yearly membership."
@@ -143,7 +143,7 @@ export const testimonials = [
     "Healthline", "Inc.", "Men's Health", "TechCrunch", "The New York Times", "WSJ"
   ];
 
-  // contact info
+
   export const contactInfo = [
   {
     icon: Phone,
@@ -159,7 +159,8 @@ export const testimonials = [
   },
 ];
 
-   export const footerSections = [
+
+    export const footerSections = [
     {
       title: "Company",
       links: [
@@ -191,10 +192,60 @@ export const testimonials = [
     }
   ];
 
-  // socials links
+
   export const socials = [
-  { name: "twitter", icon: FaTwitter, url: "https://twitter.com/medicare-pluss" },
-  { name: "facebook", icon: FaFacebook, url: "https://facebook.com/medicare-pluss" },
-  { name: "linkedin", icon: FaLinkedin, url: "https://linkedin.com/company/medicare-pluss" },
-  { name: "instagram", icon: FaInstagram, url: "https://instagram.com/medicare-pluss"},
+  { name: "twitter", icon: FaTwitter, url: "#" },
+  { name: "facebook", icon: FaFacebook, url: "#" },
+  { name: "linkedin", icon: FaLinkedin, url: "#" },
+  { name: "instagram", icon: FaInstagram, url: "#"},
 ]
+
+
+export  const cities = ['Mumbai', 'Delhi', 'Bangalore', 'Chennai', 'Kolkata', 'Hyderabad', 'Pune', 'Ahmedabad'];
+
+
+
+ export const consultationTypes = [
+      {
+        type: 'Video Consultation',
+        icon: Video,
+        description: 'Face-to-face consultation via HD video call',
+        price: 0,
+        recommended: true
+      },
+      {
+        type: 'Voice Call',
+        icon: Phone,
+        description: 'Audio-only consultation via voice call',
+        price: -100,
+        recommended: false
+      }
+    ];
+
+
+    
+        export const emptyStates = {
+      upcoming: {
+        icon: Clock,
+        title: "No Upcoming Appointments",
+        description: "You have no upcoming appointments scheduled.",
+      },
+      completed: {
+        icon: FileText,
+        title: "No Completed Appointments",
+        description: "Completed consultations will appear here.",
+      },
+    };
+
+
+
+      export const getStatusColor = (status: string) => {
+    switch (status.toLowerCase()) {
+      case 'confirmed': return 'bg-green-100 text-green-800';
+      case 'pending': return 'bg-yellow-100 text-yellow-800';
+      case 'completed': return 'bg-blue-100 text-blue-800';
+      case 'cancelled': return 'bg-red-100 text-red-800';
+      case 'in progress': return 'bg-purple-100 text-purple-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };

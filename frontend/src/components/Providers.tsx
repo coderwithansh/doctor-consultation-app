@@ -1,13 +1,16 @@
-"use client";
-import { useAuthStore } from "@/store/authStore";
+'use client'
+import { userAuthStore } from "@/store/authStore";
 import { useEffect } from "react";
 
-export function Providers({ children }: { children: React.ReactNode }) {
-    const {fetchProfile,token}=useAuthStore();
+
+
+export function Providers({children} : {children:React.ReactNode}) {
+    const {fetchProfile,token} =  userAuthStore();
     useEffect(() => {
-        if (token){
+        if(token){
             fetchProfile();
         }
-},[token,fetchProfile]);
-    return <>{children}</>;
+    },[token,fetchProfile]);
+
+    return <>{children}</>
 }

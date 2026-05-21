@@ -16,7 +16,11 @@ app.use(helmet()); //helmet for security headers
 app.use(morgan('dev')); //morgan for logging
 
 app.use(cors({
-    origin: (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean) || '*', // Adjust this to your frontend URL
+    origin: (process.env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean),
+
     credentials: true
 }));//cors for cross-origin requests
 
@@ -31,7 +35,8 @@ app.use(passportLib.initialize());
 app.use('/api/auth',require("./routes/auth"))
 app.use('/api/doctor',require("./routes/doctor"))
 app.use('/api/patient',require("./routes/patient"))
-
+app.use('/api/appointment', require('./routes/appointment'))
+app.use('/api/payment', require('./routes/payment'))
 
 app.get('/health', (req, res) => {
     res.ok({time : new Date().toISOString()},'Ok');

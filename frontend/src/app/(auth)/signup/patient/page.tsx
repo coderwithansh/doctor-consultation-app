@@ -5,8 +5,6 @@ export const metadata = {
   description: 'Join MediCare+ to access quality healthcare consultations from certified doctors.',
 };
 
-
-export default function PatientSignupPage() {
-  return <AuthForm type="signup" userRole="patient" />;
-
+export default function PatientSignUpPage() {
+  return  <AuthForm type='signup' userRole='patient'/>
 }

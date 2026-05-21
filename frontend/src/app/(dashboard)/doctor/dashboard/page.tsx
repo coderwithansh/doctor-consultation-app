@@ -4,9 +4,9 @@ import React, { Suspense } from 'react'
 
 const page = () => {
   return (
-    <Suspense fallback={<Loader/>}>
-      <DoctorDashboardContent/>
-    </Suspense>
+   <Suspense fallback={<Loader/>}>
+     <DoctorDashboardContent/>
+   </Suspense>
   )
 }
 

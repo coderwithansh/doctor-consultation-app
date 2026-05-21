@@ -29,7 +29,7 @@ const doctorSchema = new mongoose.Schema({
     password: { type: String },
     googleId: { type: String, unique: true, sparse: true },
     profileImage: { type: String, default: '' },
-
+    gender: {type:String , enum: ['male', 'female', 'other']},
     scecialization: {
         type: String,
         enum: [
@@ -52,11 +52,12 @@ const doctorSchema = new mongoose.Schema({
         city: String
     },
 
-    availablityRange: availablityRangeSchema,
-    dailyTimeRanges: dailyTimeRangeSchema,
-    slotDurationMinuts: { type: Number, default: 30 },
+    availabilityRange: availablityRangeSchema,
+    dailyTimeRanges: {type:[dailyTimeRangeSchema],default:[]},
+    slotDurationMinutes: { type: Number, default: 30 },
 
     isVerified: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: true },
 
 })
 

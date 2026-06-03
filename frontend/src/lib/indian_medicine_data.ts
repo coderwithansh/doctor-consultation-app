@@ -1,7 +1,7 @@
 export interface Medicine {
   id: string;
   name: string;
-  price: number;
+  price: string;
   isDiscontinued: boolean;
   manufacturerName: string;
   type: string;
@@ -14,228 +14,222 @@ export const medicines: Medicine[] =[
     {
         "id": "1",
         "name": "Augmentin 625 Duo Tablet",
-        "price(\u20b9)": "223.42",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Glaxo SmithKline Pharmaceuticals Ltd",
+        "price": "223.42",
+        "manufacturerName": "Glaxo SmithKline Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 10 tablets",
-        "short_composition1": "Amoxycillin  (500mg) ",
-        "short_composition2": "  Clavulanic Acid (125mg)",
-        "quantityType": "tonic"
+        "packSizeLabel": "strip of 10 tablets",
+        "shortComposition1": "Amoxycillin  (500mg) ",
+        "shortComposition2": "  Clavulanic Acid (125mg)",
+        "isDiscontinued": false
     },
     {
         "id": "2",
         "name": "Azithral 500 Tablet",
-        "price(\u20b9)": "132.36",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Alembic Pharmaceuticals Ltd",
+        "price": "132.36",
+        "manufacturerName": "Alembic Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 5 tablets",
-        "short_composition1": "Azithromycin (500mg)",
-        "short_composition2": "",
-        "quantityType": "tonic"
+        "packSizeLabel": "strip of 5 tablets",
+        "shortComposition1": "Azithromycin (500mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "3",
         "name": "Ascoril LS Syrup",
-        "price(\u20b9)": "118",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Glenmark Pharmaceuticals Ltd",
+        "price": "118",
+        "manufacturerName": "Glenmark Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "bottle of 100 ml Syrup",
-        "short_composition1": "Ambroxol (30mg/5ml) ",
-        "short_composition2": " Levosalbutamol (1mg/5ml) ",
-        "quantityType": "tonic"
+        "packSizeLabel": "bottle of 100 ml Syrup",
+        "shortComposition1": "Ambroxol (30mg/5ml) ",
+        "shortComposition2": " Levosalbutamol (1mg/5ml) ",
+        "isDiscontinued": false
     },
     {
         "id": "4",
         "name": "Allegra 120mg Tablet",
-        "price(\u20b9)": "218.81",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Sanofi India  Ltd",
+        "price": "218.81",
+        "manufacturerName": "Sanofi India  Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 10 tablets",
-        "short_composition1": "Fexofenadine (120mg)",
-        "short_composition2": "",
-        "quantityType": "tonic"
+        "packSizeLabel": "strip of 10 tablets",
+        "shortComposition1": "Fexofenadine (120mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "5",
         "name": "Avil 25 Tablet",
-        "price(\u20b9)": "10.96",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Sanofi India  Ltd",
+        "price": "10.96",
+        "manufacturerName": "Sanofi India  Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 15 tablets",
-        "short_composition1": "Pheniramine (25mg)",
-        "short_composition2": "",
-        "quantityType": "tonic"
+        "packSizeLabel": "strip of 15 tablets",
+        "shortComposition1": "Pheniramine (25mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "6",
         "name": "Allegra-M Tablet",
-        "price(\u20b9)": "241.48",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Sanofi India  Ltd",
+        "price": "241.48",
+        "manufacturerName": "Sanofi India  Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 10 tablets",
-        "short_composition1": "Montelukast (10mg) ",
-        "short_composition2": " Fexofenadine (120mg)"
-
+        "packSizeLabel": "strip of 10 tablets",
+        "shortComposition1": "Montelukast (10mg) ",
+        "shortComposition2": " Fexofenadine (120mg)",
+        "isDiscontinued": false
     },
     {
         "id": "7",
         "name": "Amoxyclav 625 Tablet",
-        "price(\u20b9)": "223.27",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Abbott",
+        "price": "223.27",
+        "manufacturerName": "Abbott",
         "type": "allopathy",
-        "pack_size_label": "strip of 10 tablets",
-        "short_composition1": "Amoxycillin  (500mg) ",
-        "short_composition2": "  Clavulanic Acid (125mg)"
+        "packSizeLabel": "strip of 10 tablets",
+        "shortComposition1": "Amoxycillin  (500mg) ",
+        "shortComposition2": "  Clavulanic Acid (125mg)",
+        "isDiscontinued": false
     },
     {
         "id": "8",
         "name": "Azee 500 Tablet",
-        "price(\u20b9)": "132.38",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Cipla Ltd",
+        "price": "132.38",
+        "manufacturerName": "Cipla Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 5 tablets",
-        "short_composition1": "Azithromycin (500mg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 5 tablets",
+        "shortComposition1": "Azithromycin (500mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "9",
         "name": "Atarax 25mg Tablet",
-        "price(\u20b9)": "85.5",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Dr Reddy's Laboratories Ltd",
+        "price": "85.5",
+        "manufacturerName": "Dr Reddy's Laboratories Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 15 tablets",
-        "short_composition1": "Hydroxyzine (25mg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 15 tablets",
+        "shortComposition1": "Hydroxyzine (25mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "10",
         "name": "Ascoril D Plus Syrup Sugar Free",
-        "price(\u20b9)": "129",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Glenmark Pharmaceuticals Ltd",
+        "price": "129",
+        "manufacturerName": "Glenmark Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "bottle of 100 ml Syrup",
-        "short_composition1": "Phenylephrine (5mg) ",
-        "short_composition2": " Chlorpheniramine Maleate (2mg) "
+        "packSizeLabel": "bottle of 100 ml Syrup",
+        "shortComposition1": "Phenylephrine (5mg) ",
+        "shortComposition2": " Chlorpheniramine Maleate (2mg) ",
+        "isDiscontinued": false
     },
     {
         "id": "11",
         "name": "Aciloc 150 Tablet",
-        "price(\u20b9)": "40.94",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Cadila Pharmaceuticals Ltd",
+        "price": "40.94",
+        "manufacturerName": "Cadila Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 30 tablets",
-        "short_composition1": "Ranitidine (150mg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 30 tablets",
+        "shortComposition1": "Ranitidine (150mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "12",
         "name": "Alex Syrup",
-        "price(\u20b9)": "129",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Glenmark Pharmaceuticals Ltd",
+        "price": "129",
+        "manufacturerName": "Glenmark Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "bottle of 100 ml Syrup",
-        "short_composition1": "Phenylephrine (5mg/5ml) ",
-        "short_composition2": " Chlorpheniramine Maleate (2mg/5ml) "
+        "packSizeLabel": "bottle of 100 ml Syrup",
+        "shortComposition1": "Phenylephrine (5mg/5ml) ",
+        "shortComposition2": " Chlorpheniramine Maleate (2mg/5ml) ",
+        "isDiscontinued": false
     },
     {
         "id": "13",
         "name": "Anovate Cream",
-        "price(\u20b9)": "134.2",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "USV Ltd",
+        "price": "134.2",
+        "manufacturerName": "USV Ltd",
         "type": "allopathy",
-        "pack_size_label": "tube of 20 gm Cream",
-        "short_composition1": "Phenylephrine (0.10% w/w) ",
-        "short_composition2": " Beclometasone (0.025% w/w) "
+        "packSizeLabel": "tube of 20 gm Cream",
+        "shortComposition1": "Phenylephrine (0.10% w/w) ",
+        "shortComposition2": " Beclometasone (0.025% w/w) ",
+        "isDiscontinued": false
     },
     {
         "id": "14",
         "name": "Augmentin Duo Oral Suspension",
-        "price(\u20b9)": "67.2",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Glaxo SmithKline Pharmaceuticals Ltd",
+        "price": "67.2",
+        "manufacturerName": "Glaxo SmithKline Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "bottle of 30 ml Oral Suspension",
-        "short_composition1": "Amoxycillin  (200mg) ",
-        "short_composition2": "  Clavulanic Acid (28.5mg)"
+        "packSizeLabel": "bottle of 30 ml Oral Suspension",
+        "shortComposition1": "Amoxycillin  (200mg) ",
+        "shortComposition2": "  Clavulanic Acid (28.5mg)",
+        "isDiscontinued": false
     },
     {
         "id": "15",
         "name": "Ambrodil-S Syrup",
-        "price(\u20b9)": "30.2",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Aristo Pharmaceuticals Pvt Ltd",
+        "price": "30.2",
+        "manufacturerName": "Aristo Pharmaceuticals Pvt Ltd",
         "type": "allopathy",
-        "pack_size_label": "bottle of 100 ml Syrup",
-        "short_composition1": "Ambroxol (15mg/5ml) ",
-        "short_composition2": " Salbutamol (1mg/5ml)"
+        "packSizeLabel": "bottle of 100 ml Syrup",
+        "shortComposition1": "Ambroxol (15mg/5ml) ",
+        "shortComposition2": " Salbutamol (1mg/5ml)",
+        "isDiscontinued": false
     },
     {
         "id": "16",
         "name": "Arkamin Tablet",
-        "price(\u20b9)": "72.65",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Torrent Pharmaceuticals Ltd",
+        "price": "72.65",
+        "manufacturerName": "Torrent Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 30 tablets",
-        "short_composition1": "Clonidine (100mcg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 30 tablets",
+        "shortComposition1": "Clonidine (100mcg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "17",
         "name": "Avomine Tablet",
-        "price(\u20b9)": "55.98",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Abbott",
+        "price": "55.98",
+        "manufacturerName": "Abbott",
         "type": "allopathy",
-        "pack_size_label": "strip of 10 tablets",
-        "short_composition1": "Promethazine (25mg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 10 tablets",
+        "shortComposition1": "Promethazine (25mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "18",
         "name": "Asthakind-DX Syrup Sugar Free",
-        "price(\u20b9)": "70.4",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Mankind Pharma Ltd",
+        "price": "70.4",
+        "manufacturerName": "Mankind Pharma Ltd",
         "type": "allopathy",
-        "pack_size_label": "bottle of 60 ml Syrup",
-        "short_composition1": "Phenylephrine (5mg/5ml) ",
-        "short_composition2": " Chlorpheniramine Maleate (2mg/5ml) "
+        "packSizeLabel": "bottle of 60 ml Syrup",
+        "shortComposition1": "Phenylephrine (5mg/5ml) ",
+        "shortComposition2": " Chlorpheniramine Maleate (2mg/5ml) ",
+        "isDiscontinued": false
     },
     {
         "id": "19",
         "name": "Allegra 180mg Tablet",
-        "price(\u20b9)": "251.2",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Sanofi India  Ltd",
+        "price": "251.2",
+        "manufacturerName": "Sanofi India  Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 10 tablets",
-        "short_composition1": "Fexofenadine (180mg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 10 tablets",
+        "shortComposition1": "Fexofenadine (180mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     {
         "id": "20",
         "name": "Albendazole 400mg Tablet",
-        "price(\u20b9)": "9.58",
-        "Is_discontinued": "FALSE",
-        "manufacturer_name": "Cadila Pharmaceuticals Ltd",
+        "price": "9.58",
+        "manufacturerName": "Cadila Pharmaceuticals Ltd",
         "type": "allopathy",
-        "pack_size_label": "strip of 1 Tablet",
-        "short_composition1": "Albendazole (400mg)",
-        "short_composition2": ""
+        "packSizeLabel": "strip of 1 Tablet",
+        "shortComposition1": "Albendazole (400mg)",
+        "shortComposition2": "",
+        "isDiscontinued": false
     },
     
 ];

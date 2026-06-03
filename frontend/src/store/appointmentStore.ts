@@ -18,6 +18,13 @@ export interface Appointment {
   notes?: string;
   createdAt: string;
   updatedAt: string;
+  medicines?: {
+    name: string;
+    dosage: string;
+    frequency: string;
+    duration: string;
+    instructions: string;
+  }[];
 }
 
 interface AppointmentFilters {
@@ -65,7 +72,8 @@ interface AppointmentState {
   endConsultation: (
     appointmentId: string,
     prescription?: string,
-    notes?: string
+    notes?: string,
+    medicines?: Appointment["medicines"]
   ) => Promise<void>;
   updateAppointmentStatus: (
     appointmentId: string,
@@ -182,7 +190,7 @@ export const useAppointmentStore = create<AppointmentState>((set, get) => ({
       set((state) => ({
         appointments: state.appointments.map((apt) =>
           apt._id === appointmentId
-            ? { ...apt, staus: "In Progress" as const }
+            ? { ...apt, status: "In Progress" as const }
             : apt
         ),
         currentAppointment:
@@ -198,30 +206,50 @@ export const useAppointmentStore = create<AppointmentState>((set, get) => ({
       set({ loading: false, error: null });
     }
   },
-  endConsultation: async (appointmentId, prescription, notes) => {
+  endConsultation: async (appointmentId, prescription, notes, medicines) => {
     set({ loading: true, error: null });
+
     try {
+      console.log("STORE MEDICINES:", medicines);
+
       const response = await putWithAuth(`/appointment/end/${appointmentId}`, {
         prescription,
         notes,
+        medicines,
       });
+
+      console.log("END CONSULTATION RESPONSE:", response.data);
+
       set((state) => ({
         appointments: state.appointments.map((apt) =>
           apt._id === appointmentId
-            ? { ...apt, staus: "Completed" as const }
+            ? {
+              ...apt,
+              status: "Completed" as const,
+              prescription,
+              notes,
+              medicines,
+            }
             : apt
         ),
         currentAppointment:
           state.currentAppointment?._id === appointmentId
-            ? { ...state.currentAppointment, status: "Completed" as const }
+            ? {
+              ...state.currentAppointment,
+              status: "Completed" as const,
+              prescription,
+              notes,
+              medicines,
+            }
             : state.currentAppointment,
       }));
 
       return response.data;
     } catch (error: any) {
       set({ error: error.message });
+      throw error;
     } finally {
-      set({ loading: false, error: null });
+      set({ loading: false });
     }
   },
   updateAppointmentStatus: async (appointmentId, status) => {

@@ -12,7 +12,7 @@ const router = express.Router();
 
 const razorPay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_KEY_SECRET_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
 
 router.post(
@@ -42,7 +42,12 @@ router.post(
             }
 
             if (appointment.paymentStatus === "Paid") {
-                return res.badRequest("Payment alredy complted");
+                return res.badRequest("Payment alredy Verified");
+            }
+            if (appointment.status !== "Scheduled") {
+                return res.badRequest(
+                    "Payment allowed only for scheduled appointments"
+                );
             }
 
             const order = await razorPay.orders.create({
@@ -118,7 +123,7 @@ router.post(
             //verify paymnet signature
             const body = razorpay_order_id + "|" + razorpay_payment_id;
             const expectedSignature = crypto
-                .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET_ID)
+                .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
                 .update(body.toString())
                 .digest("hex");
 

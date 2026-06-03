@@ -1,8 +1,8 @@
 import AuthForm from "@/components/auth/AuthForm";
 
 export const metadata = {
-  title: 'Doctor Login - MediCare+',
-  description: 'Healthcare provider sign in to MediCare+ platform. Manage your practice and consultations.',
+  title: `Doctor Login - ${process.env.NEXT_PUBLIC_WEB_NAME}`,
+  description: `Healthcare provider sign in to ${process.env.NEXT_PUBLIC_WEB_NAME} platform. Manage your practice and consultations.`,
 };
 
 

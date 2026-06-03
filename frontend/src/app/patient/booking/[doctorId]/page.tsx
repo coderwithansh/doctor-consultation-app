@@ -185,8 +185,10 @@ const page = () => {
     );
   }
 
+  console.log(currentDoctor.availabilityRange.excludedWeekdays);
   // console.log("this is my current doctor", currentDoctor);
-
+// console.log(availableSlots);
+// console.log(currentDoctor);
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       <div className="bg-white border-b shadow-sm">

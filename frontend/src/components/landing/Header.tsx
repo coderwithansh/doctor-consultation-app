@@ -4,6 +4,7 @@ import {
   Calendar,
   LogOut,
   Settings,
+  Shield,
   Stethoscope,
   User,
 } from "lucide-react";
@@ -97,7 +98,7 @@ const Header: React.FC<HeaderProps> = ({ showDashboardNav = false }) => {
             </div>
 
             <div className="text-2xl font-bold bg-gradient-to-br from-blue-600 to-blue-800  bg-clip-text text-transparent">
-              MediCare+
+              {process.env.NEXT_PUBLIC_WEB_NAME}
             </div>
           </Link>
 
@@ -273,6 +274,15 @@ const Header: React.FC<HeaderProps> = ({ showDashboardNav = false }) => {
                     className="text-blue-900 font-medium hover:text-blue-700"
                   >
                     Log in
+                  </Button>
+                </Link>
+                <Link href="/admin/login">
+                  <Button
+                    variant="ghost"
+                    className="text-gray-600 font-medium hover:text-gray-800 flex items-center"
+                  >
+                    <Shield className="w-4 h-4 " />
+                    Admin Log in
                   </Button>
                 </Link>
 

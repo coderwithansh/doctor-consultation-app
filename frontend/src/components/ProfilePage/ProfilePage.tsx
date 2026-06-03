@@ -576,7 +576,16 @@ const ProfilePage = ({ userType }: ProfileProps) => {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <Label>Excluded Weekdays</Label>
+        <Label className="flex items-center gap-1 text-sm font-medium text-gray-700">
+          <span>Excluded Weekdays</span>
+          <span>
+            (
+            <sup className="text-red-500 font-semibold text-sm align-super mx-0.5 top-0.5">
+              *
+            </sup>
+            Not Available)
+          </span>
+        </Label>
         <div className="flex flex-wrap gap-2">
           {[
             "Sunday",

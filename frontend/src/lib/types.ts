@@ -36,10 +36,10 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  type: "doctor" | "patient";
+  type: "doctor" | "patient" | "admin";
   phone?: string;
   profileImage?: string;
-  isVerified:boolean
+  isVerified: boolean
 
   // Patient fields
   dob?: string;
@@ -81,6 +81,15 @@ export interface User {
     end: string;
   }>;
   slotDurationMinutes?: number;
+
+  // admin
+  role?: String;
+  permissions?: {
+    userManagement?: boolean,
+    doctorManagement?: boolean,
+    patientManagement?: boolean,
+    analytics?: boolean,
+  },
 }
 
 
@@ -128,4 +137,63 @@ export interface DoctorFilters {
   sortOrder?: 'asc' | 'desc';
   page?: number;
   limit?: number;
+}
+
+//admin dashboard
+
+export interface DashboardStats {
+  totalPatients: number;
+  totalDoctors: number;
+  totalAppointments: number;
+  completedAppointments: number;
+  pendingAppointments: number;
+  totalRevenue: number;
+}
+
+export interface MonthlyRevenue {
+  _id: {
+    year: number;
+    month: number;
+  };
+  revenue: number;
+}
+
+export interface UserManagementUser {
+  _id: string;
+  name: string;
+  email: string;
+  type: 'patient' | 'doctor';
+  isActive?: boolean;
+  isVerified?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaymentRecord {
+  _id: string;
+  date: string;
+  doctorName: string;
+  doctorEmail: string;
+  patientName: string;
+  consultationFees: number;
+  platformFees: number;
+  totalAmount: number;
+  paymentStatus: string;
+  payoutStatus: string;
+  payoutDate?: string;
+  createdAt: string;
+}
+
+export interface ReportData {
+  userGrowth: Array<{
+    _id: {
+      year: number;
+      month: number;
+    };
+    patients: number;
+  }>;
+  appointmentStats: Array<{
+    _id: string;
+    count: number;
+  }>;
 }

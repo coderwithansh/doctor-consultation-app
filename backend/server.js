@@ -37,6 +37,7 @@ app.use('/api/doctor',require("./routes/doctor"))
 app.use('/api/patient',require("./routes/patient"))
 app.use('/api/appointment', require('./routes/appointment'))
 app.use('/api/payment', require('./routes/payment'))
+app.use('/api/admin', require('./routes/admin'))
 
 app.get('/health', (req, res) => {
     res.ok({time : new Date().toISOString()},'Ok');
@@ -46,7 +47,7 @@ app.get('/health', (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 connectDB().then(()=>{
-app.listen(PORT, 
+app.listen(PORT , "0.0.0.0", 
     () => console.log(`Server running on port ${PORT}`)
 )
 });

@@ -29,8 +29,9 @@ const doctorSchema = new mongoose.Schema({
     password: { type: String },
     googleId: { type: String, unique: true, sparse: true },
     profileImage: { type: String, default: '' },
-    gender: {type:String , enum: ['male', 'female', 'other']},
-    scecialization: {
+    gender: {type:String , enum: ['male', 'female', 'other'],
+        set: (value) => value?.trim().toLowerCase(),},
+    specialization: {
         type: String,
         enum: [
             'Cardiologist', 'Dermatologist', 'Orthopedic', 'Pediatrician',
@@ -59,6 +60,6 @@ const doctorSchema = new mongoose.Schema({
     isVerified: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
 
-})
+},{timestamps:true});
 
 module.exports = mongoose.model('Doctor', doctorSchema);

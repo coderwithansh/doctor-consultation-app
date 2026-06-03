@@ -4,6 +4,7 @@ const validate = require("../middleware/validate");
 const { authenticate, requireRole } = require("../middleware/authMiddleware");
 const Doctor = require("../model/doctor");
 const Appointment = require("../model/Appointment");
+const bcrypt = require("bcryptjs");
 
 const router = express.Router();
 
@@ -201,13 +202,14 @@ router.get(
         status: "Completed",
       });
 
-      const totalAppointment = await Appointment.find({
+      const paidAppointment = await Appointment.find({
         doctorId,
         status: "Completed",
+        paymentStatus: 'Paid'
       });
 
-      const totalRevenue = totalAppointment.reduce(
-        (sum, apt) => sum + (apt.fees || doctor.fees || 0),
+      const totalRevenue = paidAppointment.reduce(
+        (sum, apt) => sum + (apt.consultationFees || apt.fees || doctor.fees || 0),
         0
       );
 
@@ -223,7 +225,7 @@ router.get(
           totalPatients,
           todayAppointments: todayAppointments.length,
           totalRevenue,
-          completedAppointments:completedAppointmentCount,
+          completedAppointments: completedAppointmentCount,
           averageRating: 4.8,
         },
         todayAppointments,
@@ -235,10 +237,125 @@ router.get(
         },
       };
 
-      res.ok(dashboardData,'Dashboard data retrived')
+      res.ok(dashboardData, 'Dashboard data retrived')
     } catch (error) {
       console.error("Dashboard error", error);
       res.serverError("failed to fetch doctor dashboard", [error.message]);
+    }
+  }
+);
+// Get doctor settings
+router.get(
+  "/settings",
+  authenticate,
+  requireRole("doctor"),
+  async (req, res) => {
+    try {
+      const doctor = await Doctor.findById(req.user._id).select(
+        "-password -googleId"
+      );
+
+      if (!doctor) {
+        return res.notFound("Doctor not found");
+      }
+
+      res.ok(doctor, "Doctor settings fetched");
+    } catch (error) {
+      res.serverError("Failed to fetch settings", [error.message]);
+    }
+  }
+);
+
+// Update doctor settings
+router.put(
+  "/settings",
+  authenticate,
+  requireRole("doctor"),
+  [
+    body("name").optional().notEmpty(),
+    body("phone").optional().isString(),
+    body("profileImage").optional().isString(),
+    body("specialization").optional().isString(),
+    body("qualification").optional().isString(),
+    body("category").optional().isString(),
+    body("experience").optional().isInt({ min: 0 }),
+    body("about").optional().isString(),
+    body("fees").optional().isInt({ min: 0 }),
+    body("hospitalInfo").optional().isObject(),
+
+    body("availabilityRange").optional().isObject(),
+    body("dailyTimeRanges").optional().isArray(),
+    body("slotDurationMinutes").optional().isInt({ min: 5, max: 180 }),
+
+    body("consultation").optional().isObject(),
+    body("notifications").optional().isObject(),
+    body("preferences").optional().isObject(),
+  ],
+  validate,
+  async (req, res) => {
+    try {
+      const updated = { ...req.body };
+
+      delete updated.password;
+      delete updated.email;
+      delete updated.googleId;
+      delete updated.isVerified;
+
+      const doctor = await Doctor.findByIdAndUpdate(
+        req.user._id,
+        { $set: updated },
+        { new: true, runValidators: true }
+      ).select("-password -googleId");
+
+      if (!doctor) {
+        return res.notFound("Doctor not found");
+      }
+
+      res.ok(doctor, "Settings updated successfully");
+    } catch (error) {
+      res.serverError("Settings update failed", [error.message]);
+    }
+  }
+);
+
+// Change doctor password
+router.patch("/change-password", authenticate, requireRole("doctor"), [
+  body("currentPassword").notEmpty(),
+  body("newPassword").isLength({ min: 6 }),
+  body("confirmPassword").isLength({ min: 6 }),
+],
+  validate,
+  async (req, res) => {
+    try {
+      const { currentPassword, newPassword, confirmPassword } = req.body;
+
+      if (newPassword !== confirmPassword) {
+        return res.badRequest(
+          "New password and confirm password do not match"
+        );
+      }
+
+      const doctor = await Doctor.findById(req.user._id);
+
+      if (!doctor) {
+        return res.notFound("Doctor not found");
+      }
+
+      const isMatch = await bcrypt.compare(currentPassword, doctor.password);
+
+      if (!isMatch) {
+        return res.unauthorized("Current password is incorrect");
+      }
+      if (doctor.gender) {
+        doctor.gender = doctor.gender.trim().toLowerCase();
+      }
+
+      doctor.password = await bcrypt.hash(newPassword, 12);
+      await doctor.save();
+
+      res.ok(null, "Password changed successfully");
+    } catch (error) {
+      res.serverError("Password change failed", [error.message]);
     }
   }
 );

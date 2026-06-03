@@ -31,8 +31,14 @@ router.get(
       }
 
       const appointment = await Appointment.find(filter)
-        .populate("patientId", "name email phone dob age profileImage")
-        .populate("doctorId", "name fees phone specialization profileImage hospitalInfo")
+        .populate(
+          "patientId",
+          "name email phone dob age gender bloodGroup emergencyContact profileImage"
+        )
+        .populate(
+          "doctorId",
+          "name email fees phone specialization category qualification hospitalInfo profileImage"
+        )
         .sort({ slotStartIso: 1, slotEndIso: 1 });
 
       res.ok(appointment, "Appointment fetched successfully");
@@ -69,9 +75,12 @@ router.get(
       const appointment = await Appointment.find(filter)
         .populate(
           "doctorId",
-          "name fees phone specialization hospitalInfo profileImage"
+          "name email fees phone specialization category qualification hospitalInfo profileImage"
         )
-        .populate("patientId", "name email profileImage")
+        .populate(
+          "patientId",
+          "name email phone dob age gender bloodGroup emergencyContact profileImage"
+        )
         .sort({ slotStartIso: 1, slotEndIso: 1 });
 
       res.ok(appointment, "Appointment fetched successfully");
@@ -218,13 +227,14 @@ router.get("/join/:id", authenticate, async (req, res) => {
 //End
 router.put("/end/:id", authenticate, async (req, res) => {
   try {
-    const { prescription, notes } = req.body;
+    const { prescription, notes, medicines } = req.body;
     const appointment = await Appointment.findByIdAndUpdate(
       req.params.id,
       {
         status: "Completed",
         prescription,
         notes,
+        medicines: medicines || [],
         updatedAt: new Date(),
       },
       { new: true }

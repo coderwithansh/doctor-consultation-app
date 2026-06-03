@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Clock,
   DollarSign,
+  IndianRupee,
   MapPin,
   Phone,
   Plus,
@@ -61,12 +62,13 @@ const DoctorDashboardContent = () => {
 
   const handleSavePrescription = async (
     prescription: string,
-    notes: string
+    notes: string,
+     medicines: any[]
   ) => {
     if (!completingAppointmentId) return;
     setModalLoading(true);
     try {
-      await endConsultation(completingAppointmentId, prescription, notes);
+      await endConsultation(completingAppointmentId, prescription, notes, medicines);
       setShowPrescriptionModal(false);
       setCompletingAppointmentId(null);
 
@@ -164,7 +166,7 @@ const DoctorDashboardContent = () => {
     {
       title: "Total Revenue",
       value: `₹${dashboardData?.stats?.totalRevenue?.toLocaleString() || "0"}`,
-      icon: DollarSign,
+      icon: IndianRupee,
       color: "text-purple-600",
       bgColor: "bg-purple-50",
       change: "+25%",
@@ -181,7 +183,7 @@ const DoctorDashboardContent = () => {
     },
   ];
 
-  console.log(dashboardData);
+  // console.log(dashboardData);
   return (
     <>
       <Header showDashboardNav={true} />

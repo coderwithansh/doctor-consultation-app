@@ -52,5 +52,104 @@ router.put('/onboarding/update', authenticate, requireRole('patient'),
     }
    }
  );
+// update patient settings
+ router.put(
+  "/settings",
+  authenticate,
+  requireRole("patient"),
+  async (req, res) => {
+    try {
+      const updated = { ...req.body };
 
+      delete updated.password;
+      delete updated.email;
+      delete updated.googleId;
+
+      const patient = await Patient.findByIdAndUpdate(
+        req.user._id,
+        updated,
+        {
+          new: true,
+          runValidators: true,
+        }
+      ).select("-password -googleId");
+
+      res.ok(patient, "Settings updated successfully");
+    } catch (error) {
+      res.serverError("Settings update failed", [error.message]);
+    }
+  }
+);
+router.patch(
+  "/change-password",
+  authenticate,
+  requireRole("patient"),
+  async (req, res) => {
+    try {
+      const {
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      } = req.body;
+
+      if (newPassword !== confirmPassword) {
+        return res.badRequest("Passwords do not match");
+      }
+
+      const patient = await Patient.findById(req.user._id);
+
+      const isMatch = await bcrypt.compare(
+        currentPassword,
+        patient.password
+      );
+
+      if (!isMatch) {
+        return res.unauthorized("Current password is incorrect");
+      }
+
+      const hashedPassword = await bcrypt.hash(
+        newPassword,
+        12
+      );
+
+      await Patient.updateOne(
+        { _id: patient._id },
+        {
+          $set: {
+            password: hashedPassword,
+          },
+        }
+      );
+
+      res.ok(null, "Password changed successfully");
+    } catch (error) {
+      res.serverError(
+        "Password change failed",
+        [error.message]
+      );
+    }
+  }
+);
+// Patient appointments
+router.get("/patient/appointments", authenticate, async (req, res) => {
+  try {
+    const patientId = req.user.id || req.user._id;
+
+    const appointments = await Appointment.find({ patientId })
+      .populate(
+        "patientId",
+        "name email phone age gender dob bloodGroup emergencyContact profileImage"
+      )
+      .populate(
+        "doctorId",
+        "name email phone specialization hospitalInfo profileImage"
+      )
+      .sort({ createdAt: -1 });
+
+    res.ok(appointments, "Patient appointments fetched successfully");
+  } catch (error) {
+    console.error("Patient appointments error", error);
+    res.serverError("Failed to fetch patient appointments", [error.message]);
+  }
+});
 module.exports = router;

@@ -1,5 +1,5 @@
 import { Doctor, DoctorFilters } from "@/lib/types";
-import { getWithAuth } from "@/service/httpService";
+import { getWithAuth, putWithAuth, patchWithAuth  } from "@/service/httpService";
 import { create } from "zustand";
 
 interface DoctorState {
@@ -21,7 +21,14 @@ interface DoctorState {
   //Api Action
   fetchDoctors: (filters: DoctorFilters) => Promise<void>;
   fetchDoctorById: (id: string) => Promise<void>;
-  fetchDashboard: (period?:string) => Promise<void>
+  fetchDashboard: (period?: string) => Promise<void>
+  fetchDoctorProfile: () => Promise<void>;
+  updateDoctorSettings: (data: Partial<Doctor>) => Promise<void>;
+  changePassword: (data: {
+    currentPassword: string;
+    newPassword: string;
+    confirmPassword: string;
+  }) => Promise<void>;
 }
 
 export const useDoctorStore = create<DoctorState>((set, get) => ({
@@ -79,7 +86,8 @@ export const useDoctorStore = create<DoctorState>((set, get) => ({
   },
 
 
-    fetchDashboard: async () => {
+
+  fetchDashboard: async () => {
     set({ loading: true, error: null });
     try {
       const response = await getWithAuth('/doctor/dashboard');
@@ -90,6 +98,52 @@ export const useDoctorStore = create<DoctorState>((set, get) => ({
       set({ loading: false, error: null });
     }
   },
+  fetchDoctorProfile: async () => {
+    set({ loading: true, error: null });
 
-  
+
+    try {
+      const response = await getWithAuth("/doctor/me");
+
+      set({
+        currentDoctor: response.data,
+      });
+    } catch (error: any) {
+      set({ error: error.message });
+    } finally {
+      set({ loading: false });
+    }
+  },
+
+  updateDoctorSettings: async (data) => {
+    set({ loading: true, error: null });
+
+    try {
+      const response = await putWithAuth("/doctor/onboarding/update", data);
+
+      set({
+        currentDoctor: response.data,
+      });
+    } catch (error: any) {
+      set({ error: error.message });
+      throw error;
+    } finally {
+      set({ loading: false });
+    }
+  },
+
+  changePassword: async (data) => {
+    set({ loading: true, error: null });
+
+    try {
+      await patchWithAuth("/doctor/change-password", data);
+    } catch (error: any) {
+      set({ error: error.message });
+      throw error;
+    } finally {
+      set({ loading: false });
+    }
+  },
+
+
 }));
